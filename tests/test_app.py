@@ -42,12 +42,33 @@ def through_pause(p):
     p.click("#scam"); p.wait_for_selector("[data-q]", timeout=5000)
 
 
-@pytest.mark.parametrize("w,h", [(390, 844), (360, 740)])
-def test_the_home_screen_fits_one_phone_screen(pw, url, w, h):
+# Real phones lose about a sixth of the screen to the browser's address bar and the system's buttons, so test the space that is left:
+# about 700 points tall on a typical phone (as on a Samsung with Chrome), 640 on a small one.
+@pytest.mark.parametrize("w,h", [(390, 700), (360, 640)])
+def test_the_home_screen_fits_with_room_to_breathe(pw, url, w, h):
     ctx, p = page(pw, w, h); p.goto(url)
     assert p.locator(".seed").count() == 89                                   # 89 seeds: a Fibonacci number
-    box = p.locator("#go").bounding_box()
-    assert box["y"] + box["height"] <= h, "the Pause button must be visible without scrolling"
+    for el in ("#go", "#scam"):
+        box = p.locator(el).bounding_box()
+        assert box["y"] + box["height"] <= h, el + " must be visible without scrolling"
+    flower = p.locator("#flower").bounding_box()
+    assert flower["height"] <= 0.27 * h, "the home flower is kept small, so the screen does not feel crowded"
+    title = p.locator(".hero h1").bounding_box()
+    assert flower["y"] - (title["y"] + title["height"]) >= 24, "space between the words and the flower"
+    ctx.close()
+
+
+SCALED = "const _st=window.setTimeout;window.setTimeout=(f,d)=>_st(f,(d||0)/50);const _si=window.setInterval;window.setInterval=(f,d)=>_si(f,(d||0)/50);"
+
+
+def test_im_calm_now_moves_on_at_once_and_stays(pw, url):
+    # time runs 50 times faster: the skip link appears after about 0.4 seconds, and the whole minute would end after about 1.2
+    ctx = pw.new_context(viewport={"width": 390, "height": 700}); ctx.add_init_script(SCALED); p = ctx.new_page(); p.goto(url)
+    p.click("#go"); p.wait_for_selector("#skip:not([hidden])", timeout=3000)
+    p.click("#skip")
+    assert p.locator("#yes").count() == 1, "the gentle check appears immediately"
+    p.wait_for_timeout(800)
+    assert p.locator("#yes").count() == 1, "and nothing from the stopped pause moves the screen on afterwards"
     ctx.close()
 
 
