@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabar: pause before you act</title>
+<meta name="description" content="Rushed to pay, click or share a code? Sabar helps you pause for one minute, check three warning signs of a scam, and call a verified helpline. In English and Malay.">
+<meta name="theme-color" content="#2f6b5a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sabar: pause before you act">
+<meta property="og:description" content="Breathe for a minute. Check for a scam. Call a verified helpline. In English and Malay.">
+<meta property="og:image" content="https://aibenar.dev/Sabar/og-image.png">
+<meta property="og:url" content="https://aibenar.dev/Sabar/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--petal:#ffffff;--petal-line:#d9e4df;--sky:#eef5f1;--card:#ffffff;--ink:#1d3530;--muted:#557069;--line:#d3e3dc;--green:#2f6b5a;--green-soft:#dcece5;--warn:#9a4b1c;--warn-soft:#fbe9dc;
+  --seed:#ffffff;--seed-line:#9aa9a4;--stem:#5e8f5a;--font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;color-scheme:light;--sky-top:#e6f7f6;--sky-bottom:#c7ece8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink);font:17px/1.5 var(--font)}
+html{background:var(--sky-bottom)}
+body{background:linear-gradient(180deg,var(--sky-top),var(--sky-bottom)) fixed;transition:background 2s ease}
+body{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+h1,h2{margin:0;line-height:1.15;letter-spacing:-.01em}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:10px}
+.wrap{max-width:30rem;margin:0 auto;padding:.6rem 1.1rem 1.4rem;display:flex;flex-direction:column;min-height:100dvh}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.9rem}
+.brand{font-weight:800;font-size:1.05rem}
+.bar select,.lang{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.3rem .7rem;font-size:.85rem}
+.lang{cursor:pointer;font-weight:700}
+.hero{text-align:center;margin:.4rem 0 .2rem}
+.hero h1{font-size:clamp(1.6rem,7vw,2.1rem)}
+.hero p{color:var(--muted);margin:.3rem 0 0}
+.flower{display:block;width:min(100%,19rem);max-height:38dvh;margin:.4rem auto 0;overflow:visible}
+.seed{transition:transform 3.6s cubic-bezier(.25,.7,.35,1),opacity 3.6s ease-in;transform-box:fill-box}
+.seed.gone{opacity:0}
+.head-core{fill:#c9b37a}
+.big{display:block;width:100%;border:0;border-radius:999px;padding:1rem 1.2rem;background:var(--green);color:#fff;font-weight:800;font-size:1.15rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(31,80,66,.25)}
+.soft{display:block;width:100%;border:1.5px solid var(--line);border-radius:999px;padding:.8rem 1rem;background:var(--card);font-weight:700;cursor:pointer;margin-top:.6rem}
+.note{font-size:.85rem;color:var(--muted);text-align:center;margin:.6rem 0 0}
+.phase{text-align:center;font-size:1.6rem;font-weight:800;min-height:2.2rem;margin:.2rem 0 0}
+.ring{height:.45rem;border-radius:999px;background:var(--green-soft);overflow:hidden;margin:.5rem auto;max-width:16rem}
+.ring i{display:block;height:100%;width:0;background:var(--green);transition:width 1s linear}
+.pick{display:flex;gap:.4rem;justify-content:center;margin:.3rem 0 0}.pick button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.25rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer}.pick button[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
+.outmsg{margin:.6rem 0 0;font-weight:700}.small-note{margin:.4rem 0 0;font-size:.78rem;color:var(--muted)}
+.scamlink{display:block;width:100%;border:0;background:none;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:.7rem .2rem .1rem;cursor:pointer;font-size:.95rem}
+.flower.small{max-height:18dvh}
+.skip{background:none;border:0;color:var(--muted);text-decoration:underline;margin:.3rem auto 0;display:block;cursor:pointer;font-size:.9rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.9rem 1rem;margin:.6rem 0}
+.q>p:first-child{margin:0 0 .6rem;font-weight:700}   /* only the question itself is bold, not the notes below it */
+.opts{display:flex;gap:.4rem}
+.opts button{flex:1;border:1.5px solid var(--line);background:var(--sky);border-radius:999px;padding:.55rem .4rem;font-weight:700;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
+.verdict{border-radius:18px;padding:.9rem 1rem;margin:.6rem 0}
+.verdict.warn{background:var(--warn-soft);border:1.5px solid var(--warn)}
+.verdict.ok{background:var(--green-soft);border:1.5px solid var(--green)}
+.verdict h2{font-size:1.2rem;margin-bottom:.2rem}
+.verdict p{margin:.2rem 0 0}
+.help{display:grid;gap:.6rem;margin:.6rem 0}
+.call{display:flex;gap:.8rem;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:.8rem 1rem}
+.call .num{font-size:1.5rem;font-weight:900;color:var(--green);min-width:4.2rem}
+.call b{display:block}.call .where{display:block;font-style:normal;font-size:.8rem;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.04em}.call span{display:block;font-size:.85rem;color:var(--muted)}
+.call small{display:block;font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.tip{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:.8rem 1rem;font-size:.95rem}
+.garden{display:block;width:100%;height:4.5rem;margin-top:.4rem}
+.spacer{flex:1}
+.foot{font-size:.78rem;color:var(--muted);text-align:center;margin-top:.8rem}
+.toast{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--ink);color:var(--sky);padding:.55rem 1rem;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.seed{transition:opacity 1.2s linear}.ring i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+'use strict';
+/* ---------------------------------------------------------------------------------------------------------------------
+   Sabar: pause before you pay.
+   Scams work by rushing people ("act now, or else"). A short pause is one of the best defences: the behavioural idea behind
+   cooling-off periods. Sabar makes the pause easy, calm and timely (the Behavioural Insights Team's EAST framework), then
+   helps the person check three warning signs and call a verified helpline.
+   Privacy: nothing leaves the phone. The country, language and garden are kept in this browser only.
+   --------------------------------------------------------------------------------------------------------------------- */
+
+/* Helplines: copied from the Pertolongan registry, where each one is verified from an official source (see README). */
+var HELPLINES = [{"id": "my-nsrc", "country": "MY", "category": "scam", "name": "National Scam Response Centre (NSRC)", "numbers": ["997"], "hours": "24 hours, daily", "what_for": "Report online financial scams quickly, so banks and police can try to block the money. Calling within 24 hours of discovering the scam is advised.", "source_url": "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity/nsrc-997-hotline", "checked": "2026-11-29"}, {"id": "sg-scamshield", "country": "SG", "category": "scam", "name": "ScamShield Helpline", "numbers": ["1799", "+65 6869 1799"], "hours": "24/7", "what_for": "Check whether something is a scam, and be directed to your bank if you are a victim. From overseas, call +65 6869 1799. It cannot make police reports.", "source_url": "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/", "checked": "2026-11-29"}, {"id": "sg-police-emergency", "country": "SG", "category": "emergency", "name": "Singapore Police Force emergency line", "numbers": ["999"], "hours": "24/7", "what_for": "Urgent police assistance.", "source_url": "https://www.police.gov.sg/media-hub/news/2025/07/20250710_man_arrested_for_his_suspected_involvement_in_a_government_official_impersonation_scam", "checked": "2026-11-29"}];
+
+/* Words in English and Malay. The Malay was reviewed by a native speaker, Suhaimi Zainal Shah, on 30 November 2026. */
+var T = {
+  en: {
+    tag: 'Pause before you act', title: 'Need a moment before you act?', sub: 'Breathe with the flower for one minute. It helps you think clearly, whatever is happening.',
+    scamLink: 'Being rushed to pay, click or share a code? Check for a scam', calmDone: 'Well done. How do you feel?', calmAsk: 'Is someone rushing you to pay, click or share a code?',
+    calmYes: 'Yes, check for a scam', calmNo: 'No, I feel calmer', calmBye: 'Glad it helped. Come back any time you need a moment.',
+    pause: 'Pause now', shake: 'Or shake your phone', shakeOn: 'Turn on: shake to pause', country: 'Where are you?',
+    MY: 'Malaysia', SG: 'Singapore', in: 'Breathe in…', out: 'Breathe out…', skip: 'I’m calm now, continue', done: 'Well done. Now, three quick questions.',
+    q1: 'Did they rush you, or say something bad will happen unless you act now?',
+    q2: 'Did they ask for money, a transfer, gift cards or crypto, or for a code (OTP), password or PIN?',
+    q3: 'Did they tell you to keep it secret, or not to hang up or tell anyone?',
+    yes: 'Yes', no: 'No', unsure: 'Not sure', see: 'See what to do',
+    warnH: 'These are warning signs of a scam', warnP: 'Don’t pay, transfer or share any code. Hang up or stop replying. Then check with someone you can trust:',
+    okH: 'No common warning signs', okP: 'That’s reassuring, but scams change. If you’re still unsure, check before you act:',
+    bank: 'Call your bank, using the number on the back of your card or on its official website, never a number they gave you.',
+    trust: 'Tell someone you trust what happened. Scammers rely on secrecy.',
+    again: 'Pause again', home: 'Back to start', garden: 'Your garden: one wildflower for each pause you take.',
+    pauses: function (n) { return n === 1 ? '1 pause so far' : n + ' pauses so far'; },
+    source: 'Verified from the official source', checked: 'checked', privacy: 'Sabar counts anonymous visits, with no personal details. Your answers stay on your phone.',
+    noShake: 'This phone can’t detect shaking. Tap “Pause now” instead.', shakeReady: 'Shake to pause is on.',
+    callTip: 'Tap to call', emergency: 'In danger right now? Call 999.', inMY: 'In Malaysia', inSG: 'In Singapore', flower: 'Choose a flower', dandelion: 'Dandelion', wild: 'Wildflower',
+    after: 'Afterwards: did you pay or share anything with them?', out_stopped: 'No, I stopped', out_notyet: 'Not yet', out_did: 'Yes, I did',
+    msg_stopped: 'Well done. Pausing is exactly what scammers hope you won’t do.',
+    msg_notyet: 'Take your time. If you are unsure, call one of the numbers above first.',
+    msg_did: 'It’s not your fault: scammers are skilled at this. Call your bank now to stop or recover the payment, and call the helpline above. Acting fast can help.',
+    afterNote: 'Optional. Only which button you pressed is counted, anonymously, to learn whether Sabar helps.'
+  },
+  ms: {
+    tag: 'Berhenti sebelum bertindak', title: 'Perlukan seketika sebelum bertindak?', sub: 'Bernafas bersama bunga ini selama seminit. Ia membantu anda berfikir dengan jelas, apa pun yang berlaku.',
+    scamLink: 'Didesak untuk membayar, klik atau berkongsi kod? Semak sama ada ia penipuan', calmDone: 'Bagus. Bagaimana perasaan anda?', calmAsk: 'Adakah seseorang mendesak anda untuk membayar, klik atau berkongsi kod?',
+    calmYes: 'Ya, semak sama ada ia penipuan', calmNo: 'Tidak, saya rasa lebih tenang', calmBye: 'Gembira ia membantu. Kembali bila-bila masa anda perlukan seketika.',
+    pause: 'Berhenti sekarang', shake: 'Atau goncangkan telefon anda', shakeOn: 'Hidupkan: goncang untuk berhenti', country: 'Anda di mana?',
+    MY: 'Malaysia', SG: 'Singapura', in: 'Tarik nafas…', out: 'Hembus nafas…', skip: 'Saya sudah tenang, teruskan', done: 'Bagus. Sekarang, tiga soalan ringkas.',
+    q1: 'Adakah mereka mendesak anda, atau berkata sesuatu yang buruk akan berlaku jika anda tidak bertindak sekarang?',
+    q2: 'Adakah mereka meminta wang, pemindahan, kad hadiah atau kripto, atau kod (OTP), kata laluan atau PIN?',
+    q3: 'Adakah mereka menyuruh anda merahsiakannya, atau jangan meletakkan telefon atau memberitahu sesiapa?',
+    yes: 'Ya', no: 'Tidak', unsure: 'Tidak pasti', see: 'Lihat apa yang perlu dibuat',
+    warnH: 'Ini tanda-tanda amaran penipuan', warnP: 'Jangan bayar, pindahkan wang atau kongsi sebarang kod. Letakkan telefon atau berhenti membalas. Kemudian semak dengan pihak yang boleh dipercayai:',
+    okH: 'Tiada tanda amaran biasa', okP: 'Itu melegakan, tetapi penipuan sentiasa berubah. Jika masih ragu-ragu, semak dahulu sebelum bertindak:',
+    bank: 'Hubungi bank anda menggunakan nombor di belakang kad anda atau di laman web rasminya, bukan nombor yang mereka berikan.',
+    trust: 'Beritahu seseorang yang anda percayai tentang apa yang berlaku. Penipu bergantung pada kerahsiaan.',
+    again: 'Berhenti sekali lagi', home: 'Kembali ke permulaan', garden: 'Taman anda: sekuntum bunga liar untuk setiap kali anda berhenti.',
+    pauses: function (n) { return n + ' kali berhenti setakat ini'; },
+    source: 'Disahkan daripada sumber rasmi', checked: 'disemak', privacy: 'Sabar mengira lawatan tanpa nama, tanpa butiran peribadi. Jawapan anda kekal dalam telefon anda.',
+    noShake: 'Telefon ini tidak dapat mengesan goncangan. Tekan “Berhenti sekarang”.', shakeReady: 'Goncang untuk berhenti dihidupkan.',
+    callTip: 'Tekan untuk menelefon', emergency: 'Dalam bahaya sekarang? Hubungi 999.', inMY: 'Di Malaysia', inSG: 'Di Singapura', flower: 'Pilih bunga', dandelion: 'Dandelion', wild: 'Bunga liar',
+    after: 'Selepas itu: adakah anda membayar atau berkongsi apa-apa dengan mereka?', out_stopped: 'Tidak, saya berhenti', out_notyet: 'Belum lagi', out_did: 'Ya, sudah',
+    msg_stopped: 'Syabas. Berhenti seketika adalah perkara yang penipu harap anda tidak lakukan.',
+    msg_notyet: 'Ambil masa anda. Jika ragu-ragu, hubungi salah satu nombor di atas dahulu.',
+    msg_did: 'Ini bukan salah anda: penipu memang mahir. Hubungi bank anda sekarang untuk menghalang atau mendapatkan semula bayaran, dan hubungi talian bantuan di atas. Bertindak cepat boleh membantu.',
+    afterNote: 'Pilihan. Hanya butang yang anda tekan dikira, tanpa nama, untuk mengetahui sama ada Sabar membantu.'
+  }
+};
+
+/* ---- anonymous counting, with GoatCounter ----
+   Counts visits and a few events (a pause started or completed, help shown, a helpline tapped, and the optional answer to
+   "afterwards, did you pay or share anything?"). No cookies, no personal details, no phone numbers, no answers to the three
+   questions. Skipped entirely if the browser sends Do Not Track or Global Privacy Control, and only on the live site (https),
+   never while testing. Change COUNTER to your own GoatCounter address. */
+var COUNTER = 'https://suhaimizs.goatcounter.com/count';
+var COUNTING = location.protocol === 'https:' && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+if (COUNTING) {
+  var gc = document.createElement('script');
+  gc.async = true; gc.src = 'https://gc.zgo.at/count.js'; gc.setAttribute('data-goatcounter', COUNTER);
+  document.head.appendChild(gc);
+}
+function track(name) {
+  try { if (COUNTING && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'sabar-' + name, title: name, event: true }); } catch (e) {}
+}
+
+var KEY = 'sabar-v1', $ = function (id) { return document.getElementById(id); }, app = $('app');
+var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var store = (function () { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+if (!store.lang) store.lang = /^ms|^id/.test(navigator.language || '') ? 'ms' : 'en';
+store.pauses = store.pauses || 0;
+function t(k) { return T[store.lang][k]; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function toast(s) { var el = $('toast'); el.textContent = s; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove('on'); }, 2400); }
+function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+var timers = []; function later(f, ms) { timers.push(setTimeout(f, ms)); } function clearAll() { timers.forEach(clearTimeout); timers = []; }
+
+/* ---- the dandelion: 89 seeds (a Fibonacci number) on the golden-angle spiral, as real seed heads grow ---- */
+var GOLDEN = Math.PI * (3 - Math.sqrt(5));          // about 137.5 degrees, in radians
+var SEEDS = 89;
+function dandelion() {
+  var cx = 150, cy = 120, h = '';
+  for (var i = 1; i <= SEEDS; i++) {
+    var r = 9 + 6.2 * Math.sqrt(i), a = i * GOLDEN, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    var tuft = '';
+    for (var k = 0; k < 6; k++) {                    // each seed's little parachute (pappus): six fine strands
+      var b = a + (k - 2.5) * 0.32;
+      tuft += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + 7 * Math.cos(b)).toFixed(1) + '" y2="' + (y + 7 * Math.sin(b)).toFixed(1) + '"/>';
+    }
+    h += '<g class="seed" data-i="' + i + '"><line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke-opacity=".35"/>' + tuft +
+         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.6" fill="var(--seed-line)" stroke="none"/></g>';
+  }
+  return '<svg class="flower" id="flower" viewBox="0 0 300 330" role="img" aria-label="A dandelion clock">' +
+    '<path d="M150 135 C148 200 156 260 150 325" stroke="var(--stem)" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M151 260 C175 245 190 250 205 238 C188 262 172 266 151 268 Z" fill="var(--stem)" opacity=".85"/>' +
+    '<g stroke="var(--seed-line)" stroke-width="1" fill="none" stroke-linecap="round">' + h + '</g>' +
+    '<circle class="head-core" cx="150" cy="120" r="8"/></svg>';
+}
+/* The wildflower: 34 petals (a Fibonacci number) around a centre of 55 florets (another) on the golden spiral. Its petals blow away
+   on each breath out, just like the dandelion's seeds (they share the class "seed", so the same code moves them). */
+function wildflower() {
+  var cx = 150, cy = 120, petals = '', core = '';
+  for (var i = 0; i < 34; i++) {
+    var a = i * 2 * Math.PI / 34, x = cx + 44 * Math.cos(a), y = cy + 44 * Math.sin(a), deg = (a * 180 / Math.PI).toFixed(1);
+    petals += '<g class="seed"><ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="30" ry="6.5" transform="rotate(' + deg + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" ' +
+              'fill="var(--petal)" stroke="var(--petal-line)" stroke-width=".8"/></g>';
+  }
+  for (var j = 1; j <= 55; j++) {
+    var r = 2.6 * Math.sqrt(j), b = j * GOLDEN;
+    core += '<circle cx="' + (cx + r * Math.cos(b)).toFixed(1) + '" cy="' + (cy + r * Math.sin(b)).toFixed(1) + '" r="1.9" fill="' + (j % 2 ? '#c58f1f' : '#e3b23c') + '"/>';
+  }
+  return '<svg class="flower" id="flower" viewBox="0 0 300 330" role="img" aria-label="A wildflower">' +
+    '<path d="M150 150 C148 210 156 265 150 325" stroke="var(--stem)" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M151 265 C175 250 190 255 205 243 C188 267 172 271 151 273 Z" fill="var(--stem)" opacity=".85"/>' + petals +
+    '<circle cx="150" cy="120" r="21" fill="#b9831c"/>' + core + '</svg>';
+}
+function flowerSVG() { return store.flower === 'wild' ? wildflower() : dandelion(); }
+
+/* Blow some seeds (or petals) away: each drifts up and to the right, as if on a breath, and fades. */
+function blow(count) {
+  var left = [].slice.call(document.querySelectorAll('.seed:not(.gone)'));
+  left.sort(function () { return Math.random() - 0.5; }).slice(0, count).forEach(function (s, j) {
+    setTimeout(function () {
+      var dx = 120 + Math.random() * 160, dy = -(60 + Math.random() * 140), rot = Math.random() * 120 - 60;
+      if (!REDUCED) s.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
+      s.classList.add('gone');
+    }, j * 90);
+  });
+}
+
+/* ---- the wildflower garden: one flower per pause, with Fibonacci petal counts (3, 5, 8, 13) ---- */
+function garden(n) {
+  var petals = [3, 5, 8, 13], colours = ['#e8b84a', '#e58f7f', '#a98ad6', '#7fb8e0', '#f2d36b'], h = '';
+  var shown = Math.min(n, 12);
+  for (var i = 0; i < shown; i++) {
+    var x = 18 + i * 26, y = 44 + (i % 2) * 6, p = petals[i % 4], c = colours[i % 5], fl = '';
+    for (var k = 0; k < p; k++) {
+      var a = k * 2 * Math.PI / p;
+      fl += '<ellipse cx="' + (x + 6 * Math.cos(a)).toFixed(1) + '" cy="' + (y - 18 + 6 * Math.sin(a)).toFixed(1) + '" rx="4" ry="2.2" transform="rotate(' + (a * 180 / Math.PI).toFixed(0) + ' ' + (x + 6 * Math.cos(a)).toFixed(1) + ' ' + (y - 18 + 6 * Math.sin(a)).toFixed(1) + ')" fill="' + c + '"/>';
+    }
+    h += '<line x1="' + x + '" y1="' + (y - 14) + '" x2="' + x + '" y2="' + (y + 14) + '" stroke="var(--stem)" stroke-width="2"/>' + fl + '<circle cx="' + x + '" cy="' + (y - 18) + '" r="2.6" fill="#c9a33a"/>';
+  }
+  return '<svg class="garden" viewBox="0 0 330 72" role="img" aria-label="' + esc(t('pauses')(n)) + '">' + h + '</svg>';
+}
+
+/* ---- screens ---- */
+/* The top bar has one setting: the language. Helplines differ by country, so the help screen shows each country's, clearly labelled,
+   rather than guessing where the person is. */
+function bar() {
+  return '<div class="bar"><span class="brand">Sabar</span><span><button class="lang" id="lang" aria-label="' + (store.lang === 'en' ? 'Bahasa Melayu' : 'English') + '">' +
+    (store.lang === 'en' ? 'BM' : 'EN') + '</button></span></div>';
+}
+function wireBar(again) {
+  $('lang').onclick = function () { store.lang = store.lang === 'en' ? 'ms' : 'en'; save(); document.documentElement.lang = store.lang === 'ms' ? 'ms' : 'en-GB'; again(); };
+}
+
+function home() {
+  clearAll(); stopShake();
+  app.innerHTML = '<main class="wrap">' + bar() + '<div class="hero"><h1>' + esc(t('title')) + '</h1><p>' + esc(t('sub')) + '</p></div>' + flowerSVG() +
+    '<div class="pick" role="group" aria-label="' + esc(t('flower')) + '"><button data-f="dandelion" aria-pressed="' + (store.flower !== 'wild') + '">' + esc(t('dandelion')) + '</button>' +
+    '<button data-f="wild" aria-pressed="' + (store.flower === 'wild') + '">' + esc(t('wild')) + '</button></div>' +
+    '<div class="spacer"></div><button class="big" id="go">' + esc(t('pause')) + '</button>' +
+    '<button class="scamlink" id="scam">' + esc(t('scamLink')) + ' <span aria-hidden="true">→</span></button>' +
+    '<button class="soft" id="shake">' + esc(t('shakeOn')) + '</button>' +
+    garden(store.pauses) + '<p class="note">' + esc(t('pauses')(store.pauses)) + ' · ' + esc(t('privacy')) + '</p></main>';
+  wireBar(home);
+  $('go').onclick = function () { pause('calm'); };
+  $('scam').onclick = function () { pause('scam'); };
+  document.querySelectorAll('[data-f]').forEach(function (b) { b.onclick = function () { store.flower = b.dataset.f; save(); home(); }; });
+  $('shake').onclick = function () { askShake(function (ok) { toast(ok ? t('shakeReady') : t('noShake')); if (ok) $('shake').textContent = t('shake'); }); };
+  if (store.shake) startShake();
+}
+
+/* One minute: six breaths, in for 4 seconds, out for 6. Seeds blow away on every breath out. */
+/* mode "calm": a general pause, for any hard moment; mode "scam": the pause, then the three questions and help. */
+function pause(mode) {
+  mode = mode === 'scam' ? 'scam' : 'calm';
+  clearAll(); stopShake(); track(mode === 'scam' ? 'pause-started-scam' : 'pause-started');
+  app.innerHTML = '<main class="wrap">' + bar() + flowerSVG() + '<p class="phase" id="phase" aria-live="polite"></p><div class="ring" aria-hidden="true"><i id="prog"></i></div>' +
+    '<div class="spacer"></div><button class="skip" id="skip" hidden>' + esc(t('skip')) + '</button></main>';
+  wireBar(function () { pause(mode); });
+  wake();
+  var total = document.querySelectorAll('.seed').length, cycles = 6, perBlow = Math.ceil(total / cycles), start = Date.now();
+  var prog = setInterval(function () { var p = Math.min(1, (Date.now() - start) / 60000); var el = $('prog'); if (el) el.style.width = (p * 100) + '%'; }, 1000);
+  timers.push(prog);
+  function cycle(n) {
+    if (n >= cycles) { clearInterval(prog); finish(); return; }
+    $('phase').textContent = t('in'); buzz(15);
+    later(function () { $('phase').textContent = t('out'); buzz(25); blow(n === cycles - 1 ? total : perBlow); }, 4000);
+    later(function () { cycle(n + 1); }, 10000);
+  }
+  cycle(0);
+  /* a little deliberate friction: skipping is offered only after 20 seconds, because the urge to rush is what scams use */
+  later(function () { var s = $('skip'); if (s) { s.hidden = false; s.onclick = function () { clearAll(); clearInterval(prog); finish(); }; } }, 20000);
+  function finish() {
+    store.pauses++; save(); track('pause-completed'); buzz([30, 60, 30]);
+    $('phase').textContent = mode === 'scam' ? t('done') : t('calmDone');
+    later(mode === 'scam' ? questions : calmEnd, REDUCED ? 600 : 1800);
+  }
+}
+
+/* After a general pause: a gentle check, in case the hard moment is someone rushing them. */
+function calmEnd() {
+  clearAll();
+  app.innerHTML = '<main class="wrap">' + bar() + flowerSVG().replace('class="flower"', 'class="flower small"') +
+    '<h1 style="font-size:1.4rem;text-align:center;margin:.4rem 0 0">' + esc(t('calmDone')) + '</h1>' +
+    '<div class="q"><p>' + esc(t('calmAsk')) + '</p></div><div class="spacer"></div>' +
+    '<button class="big" id="yes">' + esc(t('calmYes')) + '</button><button class="soft" id="no">' + esc(t('calmNo')) + '</button>' +
+    '<p class="note" id="bye" aria-live="polite"></p></main>';
+  wireBar(calmEnd);
+  $('yes').onclick = questions;
+  $('no').onclick = function () { $('bye').textContent = t('calmBye'); track('calm-felt-better'); later(home, 2200); };
+}
+
+function questions() {
+  clearAll();
+  var answers = {};
+  app.innerHTML = '<main class="wrap">' + bar() + '<h1 style="font-size:1.4rem;margin:.6rem 0 0">' + esc(t('done')) + '</h1>' +
+    ['q1', 'q2', 'q3'].map(function (q) {
+      return '<div class="q" role="group" aria-labelledby="' + q + '"><p id="' + q + '">' + esc(t(q)) + '</p><div class="opts">' +
+        ['yes', 'no', 'unsure'].map(function (o) { return '<button data-q="' + q + '" data-a="' + o + '" aria-pressed="false">' + esc(t(o)) + '</button>'; }).join('') + '</div></div>';
+    }).join('') + '<div class="spacer"></div><button class="big" id="see">' + esc(t('see')) + '</button></main>';
+  wireBar(questions);
+  document.querySelectorAll('[data-q]').forEach(function (b) {
+    b.onclick = function () {
+      answers[b.dataset.q] = b.dataset.a;
+      document.querySelectorAll('[data-q="' + b.dataset.q + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    };
+  });
+  $('see').onclick = function () { help(Object.keys(answers).some(function (k) { return answers[k] !== 'no'; }) || Object.keys(answers).length < 3); };
+}
+
+/* "Not sure", or an unanswered question, is treated like "yes": when in doubt, check first. */
+function help(warn) {
+  clearAll(); track(warn ? 'help-warning' : 'help-no-warning');
+  var lines = HELPLINES.filter(function (h) { return h.category === 'scam'; }).sort(function (a, b) { return a.country < b.country ? -1 : 1; });
+  app.innerHTML = '<main class="wrap">' + bar() +
+    '<div class="verdict ' + (warn ? 'warn' : 'ok') + '"><h2>' + esc(t(warn ? 'warnH' : 'okH')) + '</h2><p>' + esc(t(warn ? 'warnP' : 'okP')) + '</p></div>' +
+    '<div class="help">' + lines.map(function (h) {
+      var n = h.numbers[0];
+      return '<a class="call" href="tel:' + esc(n.replace(/[^\d+]/g, '')) + '" aria-label="' + esc(t('callTip') + ': ' + h.name + ', ' + n) + '"><span class="num">' + esc(n) + '</span><span><em class="where">' + esc(t('in' + h.country)) + '</em><b>' + esc(h.name) + '</b><span>' +
+        esc(h.what_for) + (h.hours ? ' (' + esc(h.hours) + ')' : '') + '</span><small>' + esc(t('source')) + ', ' + esc(t('checked')) + ' ' + esc(h.checked) + '</small></span></a>';
+    }).join('') + '</div>' +
+    '<p class="tip">' + esc(t('bank')) + '</p><p class="tip">' + esc(t('trust')) + '</p><p class="note">' + esc(t('emergency')) + '</p>' +
+    '<div class="q" role="group" aria-labelledby="after"><p id="after">' + esc(t('after')) + '</p><div class="opts">' +
+      ['stopped', 'notyet', 'did'].map(function (o) { return '<button data-out="' + o + '" aria-pressed="false">' + esc(t('out_' + o)) + '</button>'; }).join('') +
+    '</div><p class="outmsg" id="outmsg" aria-live="polite"></p><p class="small-note">' + esc(t('afterNote')) + '</p></div>' +
+    '<div class="spacer"></div><button class="big" id="again">' + esc(t('again')) + '</button><button class="soft" id="home">' + esc(t('home')) + '</button></main>';
+  wireBar(function () { help(warn); });
+  $('again').onclick = function () { pause('scam'); }; $('home').onclick = home;
+  document.querySelectorAll('.call').forEach(function (c) { c.addEventListener('click', function () { track('helpline-tapped'); }); });
+  document.querySelectorAll('[data-out]').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('[data-out]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('outmsg').textContent = t('msg_' + b.dataset.out);
+      if (b.dataset.out === 'stopped') { store.stopped = (store.stopped || 0) + 1; save(); }
+      track('outcome-' + b.dataset.out);           // only which button was pressed: nothing about the person or the scam
+    };
+  });
+}
+
+/* ---- shake to pause: phones only; iPhones ask permission first ---- */
+var lastAcc = null, lastShake = 0;
+function onMotion(e) {
+  var a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+  if (lastAcc) { var d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z), now = Date.now();
+    if (d > 28 && now - lastShake > 2000) { lastShake = now; pause('calm'); } }
+  lastAcc = { x: a.x, y: a.y, z: a.z };
+}
+function startShake() { window.addEventListener('devicemotion', onMotion); }
+function stopShake() { window.removeEventListener('devicemotion', onMotion); }
+function askShake(cb) {
+  var M = window.DeviceMotionEvent;
+  if (!M) { cb(false); return; }
+  var go = function () { store.shake = true; save(); startShake(); cb(true); };
+  if (typeof M.requestPermission === 'function') M.requestPermission().then(function (r) { r === 'granted' ? go() : cb(false); }).catch(function () { cb(false); });
+  else go();
+}
+function wake() { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(function () {}); } catch (e) {} }
+
+/* ---- the sky follows the time of day, from the phone's own clock ----
+   Morning: light turquoise. Middle of the day: bright turquoise. Late afternoon: light blue. Evening and night: a soft, normal blue,
+   never dark. Every sky is light enough for the dark text to stay easy to read. --sky is the colour behind buttons and options. */
+var SKIES = [
+  [5, 'morning', '#e9f8f6', '#c9eee9', '#f2fbfa'],
+  [10, 'day', '#dcf7f3', '#a6e8df', '#eefbf9'],
+  [16, 'afternoon', '#e3f0fa', '#bfdbf3', '#f0f6fc'],
+  [19, 'evening', '#d6e6f6', '#adc9ea', '#e9f1fa']
+];
+function skyFor(hour) {
+  var pick = SKIES[3];                                  // before 5 in the morning: still the evening blue
+  for (var i = 0; i < SKIES.length; i++) if (hour >= SKIES[i][0]) pick = SKIES[i];
+  return pick;
+}
+function setSky(hour) {
+  var sky = skyFor(hour == null ? new Date().getHours() : hour), r = document.documentElement.style;
+  r.setProperty('--sky-top', sky[2]); r.setProperty('--sky-bottom', sky[3]); r.setProperty('--sky', sky[4]);
+  document.documentElement.dataset.sky = sky[1];
+  var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', sky[2]);
+}
+setSky();
+setInterval(function () { setSky(); }, 5 * 60 * 1000);   // look again every five minutes
+
+document.documentElement.lang = store.lang === 'ms' ? 'ms' : 'en-GB';
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+window.__sabar = { store: function () { return store; }, pause: pause, questions: questions, help: help, home: home, calmEnd: calmEnd, setSky: setSky };
+home();
+})();
+</script>
+</body>
+</html>
