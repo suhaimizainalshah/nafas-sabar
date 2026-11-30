@@ -58,7 +58,7 @@ while offline.
 Web apps cannot detect phone calls: browsers do not allow it, which protects everyone's privacy. On **Android**, a free automation
 app can do it instead. With **MacroDroid**, for example (menu names may differ slightly between versions):
 1. Add a macro. Trigger: **Phone → Call ended**.
-2. Action: **Open website**, with the address `https://aibenar.dev/Sabar/` (or open the Sabar icon on the home screen).
+2. Action: **Open website**, with the address `https://aibenar.dev/sabar/` (or open the Sabar icon on the home screen).
 3. Save it. After every call, Sabar opens, ready for a pause.
 
 This suits an older relative well, set up together with them. Choose a well-known automation app, and only allow it what this needs.
@@ -101,8 +101,8 @@ In an emergency, both countries use **999**. When a helpline changes, update Per
 
 ## Install
 It is a website you can add to your home screen: open it in your phone's browser, then **Share → Add to Home Screen** (iPhone)
-or **⋮ → Add to Home screen** (Android). To host it, put these files in a GitHub repository named `Sabar` with GitHub Pages
-switched on: it will appear at `aibenar.dev/Sabar/`.
+or **⋮ → Add to Home screen** (Android). To host it, put these files in a GitHub repository named `sabar` with GitHub Pages
+switched on: it will appear at `aibenar.dev/sabar/`.
 
 ## Language review
 The Malay text, including the three questions and the messages after them, was **reviewed by a native speaker** (Suhaimi Zainal

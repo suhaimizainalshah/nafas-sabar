@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sabar: pause before you act">
 <meta property="og:description" content="Breathe for a minute. Check for a scam. Call a verified helpline. In English and Malay.">
-<meta property="og:image" content="https://aibenar.dev/Sabar/og-image.png">
-<meta property="og:url" content="https://aibenar.dev/Sabar/">
+<meta property="og:image" content="https://aibenar.dev/sabar/og-image.png">
+<meta property="og:url" content="https://aibenar.dev/sabar/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -32,10 +32,11 @@ button,select{font:inherit;color:inherit}
 .brand{font-weight:800;font-size:1.05rem}
 .bar select,.lang{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.3rem .7rem;font-size:.85rem}
 .lang{cursor:pointer;font-weight:700}
-.hero{text-align:center;margin:.4rem 0 .2rem}
-.hero h1{font-size:clamp(1.6rem,7vw,2.1rem)}
-.hero p{color:var(--muted);margin:.3rem 0 0}
-.flower{display:block;width:min(100%,19rem);max-height:38dvh;margin:.4rem auto 0;overflow:visible}
+.hero{text-align:center;margin:.9rem 0 0}
+.hero h1{font-size:clamp(1.3rem,5.6vw,1.65rem)}
+.hero p{color:var(--muted);margin:.45rem auto 0;font-size:.95rem;max-width:22rem}
+.flower{display:block;width:min(100%,19rem);max-height:34dvh;margin:.4rem auto 0;overflow:visible}
+.flower.home{max-height:24dvh;margin:1.4rem auto .2rem}   /* smaller on the home screen, with space around it */
 .seed{transition:transform 3.6s cubic-bezier(.25,.7,.35,1),opacity 3.6s ease-in;transform-box:fill-box}
 .seed.gone{opacity:0}
 .head-core{fill:#c9b37a}
@@ -46,9 +47,11 @@ button,select{font:inherit;color:inherit}
 .phase{text-align:center;font-size:1.6rem;font-weight:800;min-height:2.2rem;margin:.2rem 0 0}
 .ring{height:.45rem;border-radius:999px;background:var(--green-soft);overflow:hidden;margin:.5rem auto;max-width:16rem}
 .ring i{display:block;height:100%;width:0;background:var(--green);transition:width 1s linear}
-.pick{display:flex;gap:.4rem;justify-content:center;margin:.3rem 0 0}.pick button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.25rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer}.pick button[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
+.pick{display:flex;gap:.4rem;justify-content:center;margin:.7rem 0 1.2rem}.pick button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.25rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer}.pick button[aria-pressed=true]{border-color:var(--green);background:var(--green-soft)}
 .outmsg{margin:.6rem 0 0;font-weight:700}.small-note{margin:.4rem 0 0;font-size:.78rem;color:var(--muted)}
-.scamlink{display:block;width:100%;border:0;background:none;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:.7rem .2rem .1rem;cursor:pointer;font-size:.95rem}
+.scamlink{display:block;width:100%;border:0;background:none;color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:.9rem .2rem .2rem;cursor:pointer;font-size:.95rem;line-height:1.45}
+.minor{display:block;margin:.9rem auto 0;border:0;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:.85rem;cursor:pointer;padding:.3rem}
+.homefoot{margin-top:.6rem}
 .flower.small{max-height:18dvh}
 .skip{background:none;border:0;color:var(--muted);text-decoration:underline;margin:.3rem auto 0;display:block;cursor:pointer;font-size:.9rem}
 .q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.9rem 1rem;margin:.6rem 0}
@@ -220,7 +223,7 @@ function flowerSVG() { return store.flower === 'wild' ? wildflower() : dandelion
 function blow(count) {
   var left = [].slice.call(document.querySelectorAll('.seed:not(.gone)'));
   left.sort(function () { return Math.random() - 0.5; }).slice(0, count).forEach(function (s, j) {
-    setTimeout(function () {
+    later(function () {                                  // later(), not setTimeout: stopping the pause cancels drifts still waiting
       var dx = 120 + Math.random() * 160, dy = -(60 + Math.random() * 140), rot = Math.random() * 120 - 60;
       if (!REDUCED) s.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
       s.classList.add('gone');
@@ -256,13 +259,13 @@ function wireBar(again) {
 
 function home() {
   clearAll(); stopShake();
-  app.innerHTML = '<main class="wrap">' + bar() + '<div class="hero"><h1>' + esc(t('title')) + '</h1><p>' + esc(t('sub')) + '</p></div>' + flowerSVG() +
+  app.innerHTML = '<main class="wrap">' + bar() + '<div class="hero"><h1>' + esc(t('title')) + '</h1><p>' + esc(t('sub')) + '</p></div>' + flowerSVG().replace('class="flower"', 'class="flower home"') +
     '<div class="pick" role="group" aria-label="' + esc(t('flower')) + '"><button data-f="dandelion" aria-pressed="' + (store.flower !== 'wild') + '">' + esc(t('dandelion')) + '</button>' +
     '<button data-f="wild" aria-pressed="' + (store.flower === 'wild') + '">' + esc(t('wild')) + '</button></div>' +
     '<div class="spacer"></div><button class="big" id="go">' + esc(t('pause')) + '</button>' +
     '<button class="scamlink" id="scam">' + esc(t('scamLink')) + ' <span aria-hidden="true">→</span></button>' +
-    '<button class="soft" id="shake">' + esc(t('shakeOn')) + '</button>' +
-    garden(store.pauses) + '<p class="note">' + esc(t('pauses')(store.pauses)) + ' · ' + esc(t('privacy')) + '</p></main>';
+    '<div class="homefoot">' + garden(store.pauses) + '<p class="note">' + esc(t('pauses')(store.pauses)) + ' · ' + esc(t('privacy')) + '</p>' +
+    '<button class="minor" id="shake">' + esc(store.shake ? t('shake') : t('shakeOn')) + '</button></div></main>';
   wireBar(home);
   $('go').onclick = function () { pause('calm'); };
   $('scam').onclick = function () { pause('scam'); };
@@ -291,7 +294,13 @@ function pause(mode) {
   }
   cycle(0);
   /* a little deliberate friction: skipping is offered only after 20 seconds, because the urge to rush is what scams use */
-  later(function () { var s = $('skip'); if (s) { s.hidden = false; s.onclick = function () { clearAll(); clearInterval(prog); finish(); }; } }, 20000);
+  later(function () { var s = $('skip'); if (s) { s.hidden = false; s.onclick = skipNow; } }, 20000);
+  /* She has said she is calm: respect it at once. The pause still counts (it lasted at least 20 seconds). */
+  function skipNow() {
+    clearAll(); clearInterval(prog);
+    store.pauses++; save(); track('pause-skipped');
+    (mode === 'scam' ? questions : calmEnd)();
+  }
   function finish() {
     store.pauses++; save(); track('pause-completed'); buzz([30, 60, 30]);
     $('phase').textContent = mode === 'scam' ? t('done') : t('calmDone');
