@@ -98,6 +98,8 @@ Malaysia's **National Scam Response Centre (997)**, and Singapore's **ScamShield
 Both are shown, each labelled with its country, rather than guessing where the person is. Their descriptions are in English for
 now, also in the Malay version: translating them is a good next step.
 In an emergency, both countries use **999**. When a helpline changes, update Pertolongan's registry first, then Sabar.
+Helplines change: the numbers here were last checked against their official sources on 29 November 2026. Before relying on a
+number, check it against the official source first.
 
 ## Install
 It is a website you can add to your home screen: open it in your phone's browser, then **Share → Add to Home Screen** (iPhone)
