@@ -193,3 +193,16 @@ def test_every_screen_is_accessible(pw, url):
     p.evaluate("window.__sabar.calmEnd()"); found["after a general pause"] = axe(p)
     assert all(v == [] for v in found.values()), found
     ctx.close()
+
+
+def test_works_offline_after_one_visit(pw, url):
+    # The service worker registers on http://127.0.0.1 too: localhost is a secure
+    # context, so offline use can be checked locally, not only on the live site.
+    ctx, p = page(pw, fast=False); p.goto(url)
+    p.wait_for_function("() => navigator.serviceWorker && !!navigator.serviceWorker.controller", timeout=10000)
+    ctx.set_offline(True)
+    p.reload()
+    assert p.locator("#go").count() == 1, "the home screen must load with no connection"
+    assert p.locator(".seed").count() == 89
+    ctx.set_offline(False)
+    ctx.close()

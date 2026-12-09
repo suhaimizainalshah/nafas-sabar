@@ -54,6 +54,8 @@ Once Sabar has been opened **once with internet** on its hosted address, it work
 to the home screen. Calling a helpline needs no internet either, since calls use the phone network. Anonymous counts are not sent
 while offline.
 
+The service worker (`sw.js`) caches the app itself — the page, manifest and icons — so the pause, the three questions and the helplines all work offline. It registers on any secure context: the live https site, and `http://localhost` for checking offline use locally. A first visit still needs internet, to fetch and cache the app; and if one cached file fails to save, the rest still cache, so a single missing icon cannot break offline use.
+
 ## Opening Sabar after a phone call
 Web apps cannot detect phone calls: browsers do not allow it, which protects everyone's privacy. On **Android**, a free automation
 app can do it instead. With **MacroDroid**, for example (menu names may differ slightly between versions):
@@ -119,7 +121,7 @@ Malaysia and Singapore for now. It is not a substitute for the police or your ba
 ## Tests
 `pip install pytest playwright && python -m playwright install chromium && pytest -q tests`: the journey on two phone sizes,
 both paths, both languages, the “not sure” rule, the garden, the remembered language, that nothing is sent while testing, and
-readability on every sky.
+readability on every sky, and that the app still opens with the connection off after one visit.
 
 ## About
 Made by [AI Benar Advisory](https://aibenar.dev/), alongside Samaran, Pertolongan and Selut. MIT licence.
