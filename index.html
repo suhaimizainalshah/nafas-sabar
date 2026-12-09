@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sabar: pause before you act</title>
-<meta name="description" content="Rushed to pay, click or share a code? Sabar helps you pause for one minute, check three warning signs of a scam, and call a verified helpline. In English and Malay.">
+<title>Nafas Sabar: pause before you act</title>
+<meta name="description" content="Rushed to pay, click or share a code? Nafas Sabar helps you pause for one minute, check three warning signs of a scam, and call a verified helpline. In English and Malay.">
 <meta name="theme-color" content="#2f6b5a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sabar: pause before you act">
+<meta property="og:title" content="Nafas Sabar: pause before you act">
 <meta property="og:description" content="Breathe for a minute. Check for a scam. Call a verified helpline. In English and Malay.">
-<meta property="og:image" content="https://aibenar.dev/sabar/og-image.png">
-<meta property="og:url" content="https://aibenar.dev/sabar/">
+<meta property="og:image" content="https://aibenar.dev/nafas-sabar/og-image.png">
+<meta property="og:url" content="https://aibenar.dev/nafas-sabar/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
@@ -86,9 +86,9 @@ button,select{font:inherit;color:inherit}
 (function () {
 'use strict';
 /* ---------------------------------------------------------------------------------------------------------------------
-   Sabar: pause before you pay.
+   Nafas Sabar: pause before you pay.
    Scams work by rushing people ("act now, or else"). A short pause is one of the best defences: the behavioural idea behind
-   cooling-off periods. Sabar makes the pause easy, calm and timely (the Behavioural Insights Team's EAST framework), then
+   cooling-off periods. Nafas Sabar makes the pause easy, calm and timely (the Behavioural Insights Team's EAST framework), then
    helps the person check three warning signs and call a verified helpline.
    Privacy: nothing leaves the phone. The country, language and garden are kept in this browser only.
    --------------------------------------------------------------------------------------------------------------------- */
@@ -114,14 +114,14 @@ var T = {
     trust: 'Tell someone you trust what happened. Scammers rely on secrecy.',
     again: 'Pause again', home: 'Back to start', garden: 'Your garden: one wildflower for each pause you take.',
     pauses: function (n) { return n === 1 ? '1 pause so far' : n + ' pauses so far'; },
-    source: 'Verified from the official source', checked: 'checked', privacy: 'Sabar counts anonymous visits, with no personal details. Your answers stay on your phone.',
+    source: 'Verified from the official source', checked: 'checked', privacy: 'Nafas Sabar counts anonymous visits, with no personal details. Your answers stay on your phone.',
     noShake: 'This phone can’t detect shaking. Tap “Pause now” instead.', shakeReady: 'Shake to pause is on.',
     callTip: 'Tap to call', emergency: 'In danger right now? Call 999.', inMY: 'In Malaysia', inSG: 'In Singapore', flower: 'Choose a flower', dandelion: 'Dandelion', wild: 'Wildflower',
     after: 'Afterwards: did you pay or share anything with them?', out_stopped: 'No, I stopped', out_notyet: 'Not yet', out_did: 'Yes, I did',
     msg_stopped: 'Well done. Pausing is exactly what scammers hope you won’t do.',
     msg_notyet: 'Take your time. If you are unsure, call one of the numbers above first.',
     msg_did: 'It’s not your fault: scammers are skilled at this. Call your bank now to stop or recover the payment, and call the helpline above. Acting fast can help.',
-    afterNote: 'Optional. Only which button you pressed is counted, anonymously, to learn whether Sabar helps.'
+    afterNote: 'Optional. Only which button you pressed is counted, anonymously, to learn whether Nafas Sabar helps.'
   },
   ms: {
     tag: 'Berhenti sebelum bertindak', title: 'Perlukan seketika sebelum bertindak?', sub: 'Bernafas bersama bunga ini selama seminit. Ia membantu anda berfikir dengan jelas, apa pun yang berlaku.',
@@ -139,14 +139,14 @@ var T = {
     trust: 'Beritahu seseorang yang anda percayai tentang apa yang berlaku. Penipu bergantung pada kerahsiaan.',
     again: 'Berhenti sekali lagi', home: 'Kembali ke permulaan', garden: 'Taman anda: sekuntum bunga liar untuk setiap kali anda berhenti.',
     pauses: function (n) { return n + ' kali berhenti setakat ini'; },
-    source: 'Disahkan daripada sumber rasmi', checked: 'disemak', privacy: 'Sabar mengira lawatan tanpa nama, tanpa butiran peribadi. Jawapan anda kekal dalam telefon anda.',
+    source: 'Disahkan daripada sumber rasmi', checked: 'disemak', privacy: 'Nafas Sabar mengira lawatan tanpa nama, tanpa butiran peribadi. Jawapan anda kekal dalam telefon anda.',
     noShake: 'Telefon ini tidak dapat mengesan goncangan. Tekan “Berhenti sekarang”.', shakeReady: 'Goncang untuk berhenti dihidupkan.',
     callTip: 'Tekan untuk menelefon', emergency: 'Dalam bahaya sekarang? Hubungi 999.', inMY: 'Di Malaysia', inSG: 'Di Singapura', flower: 'Pilih bunga', dandelion: 'Dandelion', wild: 'Bunga liar',
     after: 'Selepas itu: adakah anda membayar atau berkongsi apa-apa dengan mereka?', out_stopped: 'Tidak, saya berhenti', out_notyet: 'Belum lagi', out_did: 'Ya, sudah',
     msg_stopped: 'Syabas. Berhenti seketika adalah perkara yang penipu harap anda tidak lakukan.',
     msg_notyet: 'Ambil masa anda. Jika ragu-ragu, hubungi salah satu nombor di atas dahulu.',
     msg_did: 'Ini bukan salah anda: penipu memang mahir. Hubungi bank anda sekarang untuk menghalang atau mendapatkan semula bayaran, dan hubungi talian bantuan di atas. Bertindak cepat boleh membantu.',
-    afterNote: 'Pilihan. Hanya butang yang anda tekan dikira, tanpa nama, untuk mengetahui sama ada Sabar membantu.'
+    afterNote: 'Pilihan. Hanya butang yang anda tekan dikira, tanpa nama, untuk mengetahui sama ada Nafas Sabar membantu.'
   }
 };
 
@@ -250,7 +250,7 @@ function garden(n) {
 /* The top bar has one setting: the language. Helplines differ by country, so the help screen shows each country's, clearly labelled,
    rather than guessing where the person is. */
 function bar() {
-  return '<div class="bar"><span class="brand">Sabar</span><span><button class="lang" id="lang" aria-label="' + (store.lang === 'en' ? 'Bahasa Melayu' : 'English') + '">' +
+  return '<div class="bar"><span class="brand">Nafas Sabar</span><span><button class="lang" id="lang" aria-label="' + (store.lang === 'en' ? 'Bahasa Melayu' : 'English') + '">' +
     (store.lang === 'en' ? 'BM' : 'EN') + '</button></span></div>';
 }
 function wireBar(again) {

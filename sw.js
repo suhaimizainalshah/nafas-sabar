@@ -1,5 +1,5 @@
-/* Lets Sabar open without a connection once visited: a scam call can come anywhere, signal or not. */
-const CACHE = 'sabar-v6';   // change this name with every release, so phones replace their offline copy
+/* Lets Nafas Sabar open without a connection once visited: a scam call can come anywhere, signal or not. */
+const CACHE = 'nafas-sabar-v6';   // change this name with every release, so phones replace their offline copy
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './favicon.svg', './favicon-32.png', './icon-180.png', './icon-192.png',
                './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {}))))); self.skipWaiting(); });
