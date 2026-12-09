@@ -156,7 +156,7 @@ var T = {
    questions. Skipped entirely if the browser sends Do Not Track or Global Privacy Control, and only on the live site (https),
    never while testing. Change COUNTER to your own GoatCounter address. */
 var COUNTER = 'https://suhaimizs.goatcounter.com/count';
-var COUNTING = location.protocol === 'https:' && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+var COUNTING = location.protocol === 'https:' && navigator.onLine !== false && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
 if (COUNTING) {
   var gc = document.createElement('script');
   gc.async = true; gc.src = 'https://gc.zgo.at/count.js'; gc.setAttribute('data-goatcounter', COUNTER);
@@ -411,7 +411,7 @@ setSky();
 setInterval(function () { setSky(); }, 5 * 60 * 1000);   // look again every five minutes
 
 document.documentElement.lang = store.lang === 'ms' ? 'ms' : 'en-GB';
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(function () {});
 window.__sabar = { store: function () { return store; }, pause: pause, questions: questions, help: help, home: home, calmEnd: calmEnd, setSky: setSky };
 home();
 })();
